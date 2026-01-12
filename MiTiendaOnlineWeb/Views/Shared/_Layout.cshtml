@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Estética Estela</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" 
+          integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" 
+          crossorigin="anonymous">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fuentes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/header.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Style_Index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/buttomsnavegador.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cuerpo_Index.css" asp-append-version="true" />
+    
+
+    <!-- Preload para optimización -->
+    <link rel="preload" href="~/css/fontawesome/all.min.css" as="style">
+    
+    <style>
+        .navbar-hide {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        body {
+            padding-top: 80px;
+            font-family: 'Dancing Script', cursive;
+        }
+        @@media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+    </style>
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    @await Html.PartialAsync("_Header_Layout")
+
+    <main role="main" class="container">
+        @RenderBody()
+    </main>
+
+    <!-- Scripts esenciales -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js" 
+            integrity="sha384-w5y/xIe3B7/Hs+8LkMI7YQ7Y5C/6Z8R5fKv8vKdR4p7b6jQz5JI5Zv5Fk2PR5Kf" 
+            crossorigin="anonymous"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" 
+            crossorigin="anonymous"></script>
+    
+    <!-- Scripts locales -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+ 
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

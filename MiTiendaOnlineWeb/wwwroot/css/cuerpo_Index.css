@@ -1,0 +1,203 @@
+/* =======================================
+   SECCIÓN “QUIENES SOMOS” - VERSIÓN FINAL
+   ======================================= */
+
+   .quienes-somos {
+    background: linear-gradient(to right, #f5f5dc 50%, rgba(245,245,220,0.1));
+    padding: 4rem 0;
+    position: relative;
+}
+
+.content-wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Contenedor de texto */
+.text-block {
+    position: relative;
+    margin-right: 500px; /* Espacio para imagen + decoración */
+    padding-right: 40px;
+    z-index: 1;
+}
+
+/* Decoración vertical */
+.decoracion-vertical {
+    position: absolute;
+    right: 500px;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: #c5a482;
+    box-shadow: 0 0 15px rgba(197,164,130,0.2);
+    z-index: 2;
+}
+
+.decoracion-vertical::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: #c5a482;
+    border-radius: 50%;
+    border: 2px solid #f5f5dc;
+}
+
+/* Imagen */
+.imagen-decorativa {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 450px;
+    height: auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    z-index: 3;
+}
+
+.imagen-decorativa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Texto */
+.titulo-seccion {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: #333;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-left: 2rem;
+}
+
+.titulo-seccion::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 80%;
+    width: 5px;
+    background: #c5a482;
+    border-radius: 3px;
+}
+
+.mision {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #2c2c2c;
+    margin: 2rem 0;
+    letter-spacing: 0.8px;
+}
+
+.descripcion {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #444;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .text-block {
+        margin-right: 400px;
+        padding-right: 30px;
+    }
+    
+    .imagen-decorativa {
+        width: 380px;
+    }
+    
+    .decoracion-vertical {
+        right: 400px;
+    }
+}
+
+@media (max-width: 992px) {
+    .text-block {
+        margin-right: 0;
+        padding-right: 0;
+    }
+    
+    
+    
+    .imagen-decorativa {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        margin: 2rem auto 0;
+        float: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .quienes-somos {
+        padding: 2rem 0;
+    }
+    
+    .titulo-seccion {
+        font-size: 2.2rem;
+        padding-left: 1.5rem;
+    }
+    
+    .titulo-seccion::before {
+        width: 4px;
+    }
+    
+    .mision {
+        font-size: 1.5rem;
+    }
+    
+    .descripcion {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .imagen-decorativa {
+        border-radius: 8px;
+    }
+}
+
+/* Controles del carrusel */
+.carousel-controls {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.btn-carousel {
+    pointer-events: all;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.btn-carousel:hover {
+    background: #fff;
+    transform: scale(1.1);
+}
+
+.carousel-prev {
+    margin-left: 15px;
+}
+
+.carousel-next {
+    margin-right: 15px;
+}

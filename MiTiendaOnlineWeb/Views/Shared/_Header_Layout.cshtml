@@ -1,0 +1,183 @@
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNavbar">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    
+    <!-- Icono + Marca -->
+    <a href="#" class="navbar-brand d-flex align-items-center" 
+       style="outline: none; box-shadow: none; border: none !important;">
+      <img src="/images/icons/icono.png" 
+           alt="Icono" 
+           class="icon-img me-2"
+           style="border: none !important; outline: none;">
+      <span class="brand-text" style="border: none !important;">@ViewData["Estetica"]</span>
+    </a>
+
+    <!-- Botón hamburguesa -->
+   <button class="navbar-toggler" 
+        id="hamburguesaBtn" 
+        type="button" 
+        data-bs-toggle="collapse" 
+        data-bs-target="#navbarNav">
+  <span class="navbar-toggler-icon"></span>
+</button>
+    <!-- Menú principal -->
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+      <ul class="navbar-nav flex-row flex-wrap gap-2 gap-lg-4 justify-content-center">
+        <li class="nav-item">
+          <a class="nav-link active" href="#">@ViewData["Inicio"]</a>
+        </li>
+        
+        <!-- Menú Tratamientos con submenú -->
+       <!-- <li class="nav-item dropdown"> -->
+         <!-- <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            @@ViewData["Tratamientos"]
+          </a> -->
+        <!--  <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="#">Estructuras</a></li>
+            <li><a class="dropdown-item" href="#">Tratamiento 1</a></li>
+            <li><a class="dropdown-item" href="#">Tratamiento 2</a></li>
+          </ul>
+        </li>-->
+
+        
+       
+         <li class="nav-item">
+          <a class="nav-link" href="#servicios">@ViewData["Servicios"]</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#folletos">@ViewData["Folletos"]</a>
+        </li>
+      
+       <li class="nav-item">
+          <a class="nav-link" href="#master">@ViewData["Master"]</a>
+        </li>
+       
+        <li class="nav-item">
+          <a class="nav-link" href="#contacto">@ViewData["Contacto"]</a>
+        </li>
+       <!-- <li class="nav-item">
+          <a class="nav-link" href="#tienda">@@ViewData["Tienda"]</a>
+        </li>-->
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<script>
+
+
+  // Selecciona el botón por su nuevo ID
+
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  const navbar = document.getElementById('mainNavbar');
+  const navbarCollapse = document.querySelector('.navbar-collapse');
+  const dropdowns = document.querySelectorAll('.dropdown');
+
+  // Eventos de Bootstrap para mostrar/ocultar header al toggler
+  navbarCollapse.addEventListener('shown.bs.collapse', () => {
+    // Cuando se abre el menú, mostramos el header
+    navbar.classList.remove('navbar-hide');
+  });
+  navbarCollapse.addEventListener('hidden.bs.collapse', () => {
+    // Cuando se cierra el menú, ocultamos el header
+    navbar.classList.add('navbar-hide');
+  });
+
+  // Comportamiento del scroll: ocultar navbar al bajar y mostrar al subir
+  let lastScroll = 0;
+  const hidePoint = 100;
+  window.addEventListener('scroll', () => {
+  const currentScroll = window.pageYOffset;
+  const isMenuAbierto = navbarCollapse.classList.contains('show');
+
+  if (!isMenuAbierto) { // Solo actuar si el menú está cerrado
+    if (currentScroll > hidePoint && currentScroll > lastScroll) {
+      navbar.classList.add('navbar-hide');
+    } else if (currentScroll < lastScroll) {
+      navbar.classList.remove('navbar-hide');
+    }
+  }
+  lastScroll = currentScroll;
+
+
+  const hamburguesaBtn = document.getElementById('hamburguesaBtn');
+
+// Evento para ocultar/mostrar header al hacer clic
+ hamburguesaBtn.addEventListener('click', () => {
+  const isMenuAbierto = navbarCollapse.classList.contains('show');
+  
+  if (isMenuAbierto) {
+    // Si el menú ya está abierto, oculta el header
+    navbar.classList.add('navbar-hide');
+  } else {
+    // Si el menú está cerrado, muestra el header
+    navbar.classList.remove('navbar-hide');
+  }
+  
+  // Cierra todos los dropdowns al tocar el botón
+  closeAllDropdowns();
+ });
+
+});
+
+  // Cerrar menús al hacer clic fuera
+  document.addEventListener('click', function(event) {
+    const isClickInside = navbar.contains(event.target);
+    if (!isClickInside) {
+      closeAllDropdowns();
+      if (window.innerWidth < 992) {
+        navbarCollapse.classList.remove('show');
+      }
+    }
+  });
+
+  // Click en nav-links (mobile): toggle submenú o cerrar todo
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth < 992) {
+        if (!link.classList.contains('dropdown-toggle')) {
+          navbarCollapse.classList.remove('show');
+          navbar.classList.add('navbar-hide');
+          setTimeout(() => navbar.classList.remove('navbar-hide'), 100);
+          closeAllDropdowns();
+        } else {
+          e.preventDefault();
+          const dropdown = link.closest('.dropdown');
+          const isOpen = dropdown.classList.contains('show');
+          closeAllDropdowns();
+          if (!isOpen) {
+            dropdown.classList.add('show');
+            dropdown.querySelector('.dropdown-menu').classList.add('show');
+          }
+        }
+      }
+    });
+  });
+
+  // Reset al cambiar tamaño
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 992) {
+      closeAllDropdowns();
+      navbarCollapse.classList.remove('show');
+      navbar.classList.remove('navbar-hide');
+    }
+  });
+
+  function closeAllDropdowns() {
+    dropdowns.forEach(dd => {
+      dd.classList.remove('show');
+      const menu = dd.querySelector('.dropdown-menu');
+      if (menu) menu.classList.remove('show');
+    });
+  }
+});
+
+
+
+
+</script>
+

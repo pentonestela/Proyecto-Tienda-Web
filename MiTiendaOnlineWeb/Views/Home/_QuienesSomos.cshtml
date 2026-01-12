@@ -1,0 +1,20 @@
+@model List<Tratamiento>
+
+<div class="custom-accordion">
+    <h2 class="titulo-seccion mb-4">@ViewData["QuienesSomosPartial"]</h2>
+
+    @for (int i = 0; i < Model.Count; i++)
+    {
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <span>@Model[i].Titulo</span>
+                <span class="accordion-icon"></span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    @Model[i].Descripcion
+                </div>
+            </div>
+        </div>
+    }
+</div>

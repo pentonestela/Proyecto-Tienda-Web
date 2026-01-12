@@ -1,0 +1,1731 @@
+@{
+    ViewData["Title"] = "Estética Estela - Inicio";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    :root {
+      --primary: #d4a574;
+      --primary-dark: #b8860b;
+      --secondary: #f4f1ee;
+      --dark: #2c2c2c;
+      --text: #333;
+      --light: #fff;
+      --shadow: 0 4px 20px rgba(0,0,0,0.1);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--text); }
+    .custom-accordion .accordion-item { border:1px solid #ddd; border-radius:4px; margin-bottom:8px; }
+    .custom-accordion .accordion-header { background:#f8f9fa; padding:15px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+    .custom-accordion .accordion-content { max-height:0; overflow:hidden; transition:max-height 0.3s ease-out; }
+    .custom-accordion .accordion-body { padding:15px; }
+    .custom-accordion .accordion-icon {
+        display:inline-block; width:0; height:0;
+        border-left:5px solid transparent; border-right:5px solid transparent; border-top:5px solid #333;
+        transition:transform 0.3s ease;
+    }
+    .custom-accordion .accordion-item.active .accordion-icon {
+        transform:rotate(180deg);
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--primary);
+      color: var(--light);
+      border-radius: var(--radius);
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: 'Inter', sans-serif;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .btn:hover { 
+      background: var(--primary-dark); 
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 165, 116, 0.4);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-outline:hover { 
+      background: var(--primary); 
+      color: var(--light); 
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      margin-bottom: 12px;
+      color: var(--dark);
+      position: relative;
+      display: inline-block;
+    }
+    .section-title h2:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+    .section-title p { 
+      color: #666; 
+      font-size: 16px;
+      max-width: 600px;
+      margin: 16px auto 0;
+    }
+    /* Services Section */
+    .services-section {
+      background-color: #faf9f8;
+      padding: 80px 0;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    .service-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 30px 25px;
+      box-shadow: var(--shadow);
+      transition: all 0.4s ease;
+      border: 1px solid rgba(0,0,0,0.05);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .service-card:hover { 
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .service-card:hover:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(212, 165, 116, 0.03);
+      z-index: -1;
+    }
+    .service-card .icon {
+      font-size: 42px;
+      margin-bottom: 20px;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .service-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--dark);
+      font-family: 'Playfair Display', serif;
+    }
+    .service-card p {
+      color: #555;
+      margin-bottom: 16px;
+      min-height: 80px;
+    }
+    .service-card .price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 18px;
+      margin-top: 8px;
+      display: block;
+    }
+    /* Libros y Folletos Section */
+    .libros-section {
+      padding: 80px 0;
+      background-color: #f9f7f5;
+    }
+    .libros-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .libro-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.4s ease;
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .libro-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    .libro-img {
+      height: 220px;
+      overflow: hidden;
+      background: #f8f5f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .libro-img img {
+      width: 80%;
+      height: auto;
+      max-height: 180px;
+      object-fit: contain;
+      transition: transform 0.5s ease;
+    }
+    .libro-card:hover .libro-img img {
+      transform: scale(1.05);
+    }
+    .libro-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .libro-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    .libro-price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 20px;
+      margin: 8px 0;
+      text-align: center;
+    }
+    .libro-content p {
+      color: #555;
+      margin-bottom: 15px;
+      min-height: 80px;
+      flex-grow: 1;
+    }
+    .libro-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--primary);
+      color: white;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .libro-footer {
+      margin-top: auto;
+      text-align: center;
+      padding-top: 10px;
+    }
+    /* Master Class Section - NUEVO */
+    .cursos-section {
+      padding: 80px 0;
+      background-color: #fff;
+    }
+    .cursos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .curso-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.4s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .curso-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    .curso-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 15px;
+      text-align: center;
+      position: relative;
+    }
+    .curso-badge {
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      background: #ffcc00;
+      color: var(--dark);
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .curso-icon {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    .curso-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin: 0;
+    }
+    .curso-date {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+    .curso-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .curso-content p {
+      color: #555;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+    .curso-features {
+      margin: 15px 0;
+      padding-left: 20px;
+    }
+    .curso-features li {
+      margin-bottom: 5px;
+      font-size: 14px;
+      color: #666;
+    }
+    .curso-price {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 22px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    .curso-footer {
+      margin-top: auto;
+      text-align: center;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+    }
+    .curso-instructor {
+      display: flex;
+      align-items: center;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .curso-instructor img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 10px;
+      border: 2px solid var(--primary);
+    }
+    .curso-instructor-info {
+      font-size: 14px;
+    }
+    .curso-instructor-name {
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .curso-instructor-title {
+      color: #777;
+      font-size: 12px;
+    }
+    /* Modal para detalles de cursos */
+    .modal-curso {
+      max-width: 800px;
+    }
+    .modal-curso .modal-body {
+      padding: 0;
+      background: #f8f5f2;
+    }
+    .curso-modal-content {
+      display: flex;
+      flex-direction: column;
+    }
+    @@media (min-width: 768px) {
+      .curso-modal-content {
+        flex-direction: row;
+      }
+    }
+    .curso-modal-img {
+      flex: 1;
+      min-width: 300px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: white;
+      text-align: center;
+    }
+    .curso-modal-img h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .curso-modal-img p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+    .curso-modal-details {
+      flex: 2;
+      padding: 30px;
+    }
+    .curso-modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 5px;
+      color: var(--dark);
+    }
+    .curso-modal-instructor {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .curso-modal-instructor img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-right: 15px;
+      border: 3px solid var(--primary);
+      object-fit: cover;
+    }
+    .curso-modal-date {
+      background: var(--primary);
+      color: white;
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: 600;
+      margin: 15px 0;
+    }
+    .curso-modal-price {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 15px 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--secondary);
+    }
+    .curso-modal-description {
+      margin: 20px 0;
+      line-height: 1.7;
+      color: #444;
+    }
+    .curso-modal-features {
+      margin: 25px 0;
+    }
+    .curso-modal-features h4 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: var(--dark);
+      position: relative;
+      padding-left: 20px;
+    }
+    .curso-modal-features h4:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+    .curso-modal-features ul {
+      padding-left: 20px;
+    }
+    .curso-modal-features li {
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+    /* Calendar styling */
+    .curso-calendar {
+      background: #f9f7f5;
+      padding: 15px;
+      border-radius: var(--radius);
+      margin: 20px 0;
+    }
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .calendar-month {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 18px;
+    }
+    .calendar-nav button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .calendar-nav button:hover {
+      background: var(--primary-dark);
+      transform: scale(1.1);
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .calendar-day-header {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #777;
+      padding: 5px;
+    }
+    .calendar-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .calendar-day:hover {
+      background: #eee;
+    }
+    .calendar-day.active {
+      background: var(--primary);
+      color: white;
+    }
+    .calendar-day.past {
+      color: #ccc;
+    }
+    .calendar-day.event {
+      position: relative;
+    }
+    .calendar-day.event:after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      width: 6px;
+      height: 6px;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+    /* Gallery Section - versión original con carrusel */
+    .gallery-section {
+      padding: 80px 0;
+      background-color: #f9f7f5;
+    }
+    .carousel-controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      z-index: 10;
+      transform: translateY(-50%);
+      padding: 0 20px;
+    }
+    .btn-carousel {
+      background: rgba(212, 165, 116, 0.8);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .btn-carousel:hover {
+      background: var(--primary-dark);
+      transform: scale(1.1);
+    }
+    .scroll-parent {
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none;  /* IE 10+ */
+    }
+    .scroll-parent::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+    .gallery-item {
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .gallery-item:hover {
+      transform: scale(1.05);
+    }
+    .scroll-animation {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .scroll-animation.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Contact Section - con letra de molde */
+    .contact-section {
+      background: linear-gradient(135deg, #f9f7f5 0%, #f3efe9 100%);
+      padding: 80px 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 30px;
+    }
+    .contact-info h3 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: var(--dark);
+      font-family: 'Playfair Display', serif;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    /* Estilo letra de molde para toda la información de contacto */
+    .contact-info p,
+    .contact-info strong,
+    .contact-info .contact-label {
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+      line-height: 1.8;
+    }
+    .contact-info i {
+      color: var(--primary);
+      margin-right: 12px;
+      min-width: 22px;
+      text-align: center;
+      font-size: 18px;
+    }
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+    }
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      color: white;
+      font-size: 20px;
+      transition: all 0.3s ease;
+    }
+    .social-link i {
+      font-size: 24px;
+    }
+    .instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+    .facebook { background: #1877F2; }
+    .whatsapp { background: #25D366; }
+    .tiktok { background: black; }
+    .social-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .contact-form .form-group {
+      margin-bottom: 20px;
+    }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid #ddd;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.2);
+    }
+    .contact-form textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+    .required::after {
+      content: " *";
+      color: #e74c3c;
+    }
+    /* Responsive */
+    @@media (max-width: 992px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @@media (max-width: 768px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .libros-grid {
+        grid-template-columns: 1fr;
+      }
+      .cursos-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-title h2 {
+        font-size: 30px;
+      }
+      .hero h1 {
+        font-size: 38px !important;
+      }
+      .social-links {
+        flex-wrap: wrap;
+      }
+      .contact-info p,
+      .contact-info strong {
+        font-size: 14px;
+        letter-spacing: 0.7px;
+      }
+      .curso-modal-content {
+        flex-direction: column;
+      }
+      .curso-modal-img {
+        min-width: 100%;
+        padding: 30px;
+      }
+    }
+    @@media (max-width: 576px) {
+      .contact-form .form-row {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      .mt-4 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .contact-info p,
+      .contact-info strong {
+        font-size: 13px;
+        letter-spacing: 0.6px;
+      }
+      .contact-info i {
+        margin-right: 8px;
+        min-width: 20px;
+        font-size: 16px;
+      }
+      .libro-img {
+        height: 200px;
+      }
+      .modal-libro .modal-dialog {
+        margin: 10px;
+      }
+      .calendar-grid {
+        grid-template-columns: repeat(7, 1fr);
+        font-size: 12px;
+      }
+      .calendar-day {
+        font-size: 12px;
+      }
+    }
+</style>
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+}
+<div class="fullscreen-loader">
+    <img src="/images/icons/icono.png" alt="Icono" class="loader-icon" />
+</div>
+<header class="hero text-center py-5 mt-5 position-relative">
+    <div class="container position-relative z-index-2">
+        <div class="hero-glare position-absolute top-0 start-0 w-100 h-100"></div>
+        <h1 class="uppercase-cursive animate-glow mb-4">
+            @ViewData["Bienvenido"]
+        </h1>
+        <p class="lead cursive-connected fs-2">
+            @ViewData["Objetivo"]
+        </p>
+        <div class="mt-4">
+            <a href="#servicios" class="btn me-3">Explorar servicios</a>
+            <a href="#contacto" class="btn btn-outline" id="openReservaModal">Reservar cita</a>
+        </div>
+    </div>
+</header>
+<section id="quienes-somos" class="quienes-somos py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="content-wrap">
+          <div class="text-block">
+            <h2 class="titulo-seccion mb-4">@ViewData["QuienesSomos"]</h2>
+            <h3 class="mision mb-4">@ViewData["Mision"]</h3>
+            <p class="descripcion lead">@ViewData["DescripcionMision"]</p>
+          </div>
+          <div class="imagen-decorativa">
+            <img src="/images/Nuestro-espacio.jpg" alt="Nuestro espacio" class="img-fluid rounded shadow">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="video-container" class="py-5">
+    <div class="video-loader video-logo">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando video...</span>
+        </div>
+    </div>
+</div>
+<div id="contenedor-quienes-somos"></div>
+<!-- Sección de Servicios -->
+<section id="servicios" class="services-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Nuestros Servicios</h2>
+            <p>Descubre nuestros tratamientos especializados diseñados para realzar tu belleza natural</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon">🧖‍♀️</div>
+                <h3>Tratamientos Faciales</h3>
+                <p>Rejuvenece tu piel con limpiezas profundas, mascarillas personalizadas y tratamientos antiedad con tecnología avanzada.</p>
+                <span class="price">Desde $45</span>
+            </div>
+            <div class="service-card">
+                <div class="icon">💅</div>
+                <h3>Uñas</h3>
+                <p>Manicura y pedicura clásica, semipermanente, acrílicas y decoración artística con productos de primera calidad.</p>
+                <span class="price">Desde $25</span>
+            </div>
+            <div class="service-card">
+                <div class="icon">🪒</div>
+                <h3>Depilación</h3>
+                <p>Depilación con cera, láser y métodos sin dolor para una piel suave y libre de vellos durante más tiempo.</p>
+                <span class="price">Desde $20</span>
+            </div>
+            <div class="service-card">
+                <div class="icon">💆‍♀️</div>
+                <h3>Massajes</h3>
+                <p>Relájate con masajes relajantes, descontracturantes y terapéuticos que alivian tensiones y mejoran tu bienestar.</p>
+                <span class="price">Desde $50</span>
+            </div>
+            <div class="service-card">
+                <div class="icon">🧖</div>
+                <h3>Tratamientos Corporales</h3>
+                <p>Envolturas, exfoliaciones y reafirmantes para una piel radiante y tonificada con resultados visibles desde la primera sesión.</p>
+                <span class="price">Desde $60</span>
+            </div>
+            <div class="service-card">
+                <div class="icon">✨</div>
+                <h3>Maquillaje</h3>
+                <p>Maquillaje social, de noche y para eventos especiales con técnicas profesionales y productos duraderos.</p>
+                <span class="price">Desde $40</span>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Nueva sección de Libros y Folletos de Pago -->
+<section id="folletos" class="libros-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Libros y Folletos Exclusivos</h2>
+            <p>Descubre nuestros materiales especializados para el cuidado de tu belleza</p>
+        </div>
+        <div class="libros-grid">
+            <div class="libro-card">
+                <div class="libro-img">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 400'><rect width='100%' height='100%' fill='%23d4a574'/><rect x='20' y='20' width='260' height='180' rx='8' fill='%23fff'/><text x='150' y='100' text-anchor='middle' font-family='Arial' font-size='18' fill='%232c2c2c'>Guía de Cuidado Facial</text><circle cx='150' cy='140' r='25' fill='%23d4a574' opacity='0.2'/><text x='150' y='180' text-anchor='middle' font-family='Arial' font-size='14' fill='%232c2c2c'>Edición Premium</text></svg>" alt="Guía de Cuidado Facial">
+                </div>
+                <div class="libro-content">
+                    <span class="libro-badge">Bestseller</span>
+                    <h3>Guía de Cuidado Facial</h3>
+                    <p>Rutinas diarias personalizadas para cada tipo de piel con técnicas profesionales explicadas paso a paso.</p>
+                    <div class="libro-price">$25.00 CUC</div>
+                    <div class="libro-footer">
+                        <a href="#" class="btn" data-bs-toggle="modal" data-bs-target="#libro1Modal">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+            <div class="libro-card">
+                <div class="libro-img">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 400'><rect width='100%' height='100%' fill='%232c2c2c'/><rect x='20' y='20' width='260' height='180' rx='8' fill='%23fff'/><text x='150' y='100' text-anchor='middle' font-family='Arial' font-size='18' fill='%232c2c2c'>Libro de Técnicas de Masaje</text><path d='M100 130 Q150 150 200 130' stroke='%23d4a574' stroke-width='3' fill='none'/><text x='150' y='180' text-anchor='middle' font-family='Arial' font-size='14' fill='%232c2c2c'>Nivel Avanzado</text></svg>" alt="Libro de Técnicas de Masaje">
+                </div>
+                <div class="libro-content">
+                    <h3>Libro de Técnicas de Masaje</h3>
+                    <p>Domina las técnicas profesionales de masaje relajante, descontracturante y terapéutico con ilustraciones detalladas.</p>
+                    <div class="libro-price">$35.00 CUC</div>
+                    <div class="libro-footer">
+                        <a href="#" class="btn" data-bs-toggle="modal" data-bs-target="#libro2Modal">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+            <div class="libro-card">
+                <div class="libro-img">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 400'><rect width='100%' height='100%' fill='%23f4f1ee'/><rect x='20' y='20' width='260' height='180' rx='8' fill='%23d4a574'/><text x='150' y='100' text-anchor='middle' font-family='Arial' font-size='16' fill='%23fff'>Catálogo de Tratamientos Corporales</text><text x='150' y='130' text-anchor='middle' font-family='Arial' font-size='12' fill='%23fff'>Temporada 2025</text><text x='150' y='160' text-anchor='middle' font-family='Arial' font-size='18' fill='%23fff'>Edición Completa</text></svg>" alt="Catálogo de Tratamientos Corporales">
+                </div>
+                <div class="libro-content">
+                    <span class="libro-badge">Exclusivo</span>
+                    <h3>Catálogo Tratamientos Corporales</h3>
+                    <p>Descubre todos nuestros tratamientos corporales especializados con descripciones detalladas sobre técnicas y beneficios.</p>
+                    <div class="libro-price">$40.00 CUC</div>
+                    <div class="libro-footer">
+                        <a href="#" class="btn" data-bs-toggle="modal" data-bs-target="#libro3Modal">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <div class="alert alert-info" role="alert">
+                <i class="fas fa-info-circle me-2"></i>Todos los libros y folletos están disponibles para compra en nuestro salón de estética. Comunícate con nosotros para más información.
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Nueva sección de Master Class y Cursos -->
+<section id="master" class="cursos-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Master Class y Cursos</h2>
+            <p>Formación profesional y especializada en el mundo de la estética y el cuidado personal</p>
+        </div>
+        <div class="cursos-grid">
+            <div class="curso-card">
+                <div class="curso-header">
+                    <span class="curso-badge">Nuevo</span>
+                    <div class="curso-icon">✨</div>
+                    <h3 class="curso-title">Maquillaje Profesional</h3>
+                    <div class="curso-date">Próximo: 15-17 Marzo, 2025</div>
+                </div>
+                <div class="curso-content">
+                    <p>Aprende técnicas profesionales de maquillaje para día, noche y eventos especiales con nuestros expertos.</p>
+                    <ul class="curso-features">
+                        <li>3 días intensivos (24 horas)</li>
+                        <li>Grupos reducidos (máx. 6 personas)</li>
+                        <li>Material incluido + certificado</li>
+                        <li>Nivel: Intermedio/Avanzado</li>
+                    </ul>
+                    <div class="curso-price">$120.00 CUC</div>
+                    <div class="curso-instructor">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><circle cx='20' cy='20' r='18' fill='%23d4a574'/><circle cx='20' cy='18' r='8' fill='%23fff'/><path d='M15 25 Q20 28 25 25' stroke='%23fff' stroke-width='2' fill='none'/></svg>" alt="Instructor">
+                        <div class="curso-instructor-info">
+                            <div class="curso-instructor-name">María Rodríguez</div>
+                            <div class="curso-instructor-title">Maquilladora Profesional</div>
+                        </div>
+                    </div>
+                    <div class="curso-footer">
+                        <a href="#" class="btn" data-bs-toggle="modal" data-bs-target="#curso1Modal">Más información</a>
+                    </div>
+                </div>
+            </div>
+            <div class="curso-card">
+                <div class="curso-header">
+                    <div class="curso-icon">💆‍♀️</div>
+                    <h3 class="curso-title">Masajes Terapéuticos</h3>
+                    <div class="curso-date">Próximo: 5-9 Abril, 2025</div>
+                </div>
+                <div class="curso-content">
+                    <p>Domina las técnicas de masaje relajante, descontracturante y terapéutico para cuerpo y rostro con enfoque profesional.</p>
+                    <ul class="curso-features">
+                        <li>5 días completos (40 horas)</li>
+                        <li>Práctica con modelos reales</li>
+                        <li>Incluye aceites y materiales</li>
+                        <li>Nivel: Básico/Intermedio</li>
+                    </ul>
+                    <div class="curso-price">$180.00 CUC</div>
+                    <div class="curso-instructor">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><circle cx='20' cy='20' r='18' fill='%23d4a574'/><circle cx='20' cy='18' r='8' fill='%23fff'/><path d='M15 25 Q20 28 25 25' stroke='%23fff' stroke-width='2' fill='none'/></svg>" alt="Instructor">
+                        <div class="curso-instructor-info">
+                            <div class="curso-instructor-name">Carlos Pérez</div>
+                            <div class="curso-instructor-title">Fisioterapeuta Especializado</div>
+                        </div>
+                    </div>
+                    <div class="curso-footer">
+                        <a href="#" class="btn" data-bs-toggle="modal" data-bs-target="#curso2Modal">Más información</a>
+                    </div>
+                </div>
+            </div>
+            <div class="curso-card">
+                <div class="curso-header">
+                    <div class="curso-icon">💅</div>
+                    <h3 class="curso-title">Técnicas de Uñas</h3>
+                    <div class="curso-date">Próximo: 22-24 Febrero, 2025</div>
+                </div>
+                <div class="curso-content">
+                    <p>Curso completo para dominar manicura, pedicura, uñas semipermanentes y decoración artística con los mejores productos.</p>
+                    <ul class="curso-features">
+                        <li>3 días prácticos (24 horas)</li>
+                        <li>Sistemas acrílicos y de gel</li>
+                        <li>Kit profesional incluido</li>
+                        <li>Nivel: Todos los niveles</li>
+                    </ul>
+                    <div class="curso-price">$150.00 CUC</div>
+                    <div class="curso-instructor">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><circle cx='20' cy='20' r='18' fill='%23d4a574'/><circle cx='20' cy='18' r='8' fill='%23fff'/><path d='M15 25 Q20 28 25 25' stroke='%23fff' stroke-width='2' fill='none'/></svg>" alt="Instructor">
+                        <div class="curso-instructor-info">
+                            <div class="curso-instructor-name">Ana Martínez</div>
+                            <div class="curso-instructor-title">Técnica en Uñas Profesional</div>
+                        </div>
+                    </div>
+                    <div class="curso-footer">
+                        <a href="#" class="btn" data-bs-toggle="modal" data-bs-target="#curso3Modal">Más información</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+            <div class="mt-4">
+                <a href="#contacto" class="btn btn-outline">Consultar por cursos personalizados</a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Modales para los detalles de cursos -->
+<div class="modal fade" id="curso1Modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-curso">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fs-4">Maquillaje Profesional</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="curso-modal-content">
+                    <div class="curso-modal-img">
+                        <div>
+                            <div class="curso-icon" style="font-size: 48px; margin-bottom: 15px;">✨</div>
+                            <h3>Maquillaje Profesional</h3>
+                            <p>15-17 Marzo, 2025</p>
+                        </div>
+                    </div>
+                    <div class="curso-modal-details">
+                        <h2 class="curso-modal-title">Curso de Maquillaje Profesional</h2>
+                        <div class="curso-modal-instructor">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><circle cx='30' cy='30' r='28' fill='%23d4a574'/><circle cx='30' cy='25' r='12' fill='%23fff'/><path d='M20 35 Q30 40 40 35' stroke='%23fff' stroke-width='3' fill='none'/></svg>" alt="Instructor">
+                            <div>
+                                <div class="curso-instructor-name">María Rodríguez</div>
+                                <div class="curso-instructor-title">Maquilladora Profesional con 10 años de experiencia</div>
+                            </div>
+                        </div>
+                        <div class="curso-modal-date">
+                            <i class="fas fa-calendar me-2"></i>15 al 17 de Marzo, 2025 | 9:00 AM - 5:00 PM
+                        </div>
+                        <div class="curso-modal-price">$120.00 CUC</div>
+                        <p class="curso-modal-description">
+                            Este curso intensivo de 3 días te proporcionará las habilidades y conocimientos necesarios para realizar maquillajes profesionales para diferentes ocasiones. Desde maquillaje natural de día hasta looks dramáticos para eventos especiales, aprenderás técnicas avanzadas con productos de alta calidad.
+                        </p>
+                        <div class="curso-modal-features">
+                            <h4>Temario del curso:</h4>
+                            <ul>
+                                <li>Análisis de tipo de piel y rostro</li>
+                                <li>Técnicas de preparación de la piel</li>
+                                <li>Correctores y bases profesionales</li>
+                                <li>Maquillaje de ojos: ahumados, naturales y de colores</li>
+                                <li>Técnicas de iluminación y contorno facial</li>
+                                <li>Maquillaje para fotografía y eventos</li>
+                                <li>Productos profesionales y sus aplicaciones</li>
+                            </ul>
+                        </div>
+                        <div class="curso-modal-features">
+                            <h4>Incluye:</h4>
+                            <ul>
+                                <li>Kit profesional valorado en $50 CUC</li>
+                                <li>Manual digital con todos los contenidos</li>
+                                <li>Certificado de finalización del curso</li>
+                                <li>Práctica con modelos reales</li>
+                                <li>Material de apoyo permanente</li>
+                            </ul>
+                        </div>
+                        <div class="alert alert-primary mt-3">
+                            <i class="fas fa-info-circle me-2"></i>Plazas limitadas a 6 personas para garantizar atención personalizada.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cerrar</button>
+                <a href="#contacto" class="btn">Inscribirse al Curso</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="curso2Modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-curso">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fs-4">Masajes Terapéuticos</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="curso-modal-content">
+                    <div class="curso-modal-img">
+                        <div>
+                            <div class="curso-icon" style="font-size: 48px; margin-bottom: 15px;">💆‍♀️</div>
+                            <h3>Masajes Terapéuticos</h3>
+                            <p>5-9 Abril, 2025</p>
+                        </div>
+                    </div>
+                    <div class="curso-modal-details">
+                        <h2 class="curso-modal-title">Curso de Masajes Terapéuticos</h2>
+                        <div class="curso-modal-instructor">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><circle cx='30' cy='30' r='28' fill='%23d4a574'/><circle cx='30' cy='25' r='12' fill='%23fff'/><path d='M20 35 Q30 40 40 35' stroke='%23fff' stroke-width='3' fill='none'/></svg>" alt="Instructor">
+                            <div>
+                                <div class="curso-instructor-name">Carlos Pérez</div>
+                                <div class="curso-instructor-title">Fisioterapeuta con especialización en terapias manuales</div>
+                            </div>
+                        </div>
+                        <div class="curso-modal-date">
+                            <i class="fas fa-calendar me-2"></i>5 al 9 de Abril, 2025 | 8:00 AM - 4:00 PM
+                        </div>
+                        <div class="curso-modal-price">$180.00 CUC</div>
+                        <p class="curso-modal-description">
+                            Un curso completo de 5 días que te enseñará las técnicas más efectivas de masaje terapéutico para aliviar tensiones musculares, mejorar la circulación y promover el bienestar general. Aprenderás diferentes modalidades de masaje aplicadas a distintas zonas del cuerpo con enfoque profesional.
+                        </p>
+                        <div class="curso-modal-features">
+                            <h4>Temario del curso:</h4>
+                            <ul>
+                                <li>Fundamentos de anatomía aplicada al masaje</li>
+                                <li>Masaje sueco: técnicas básicas y avances</li>
+                                <li>Masaje de tejido profundo y puntos gatillo</li>
+                                <li>Masaje facial relajante y drenaje linfático</li>
+                                <li>Masaje de espalda y zona lumbar</li>
+                                <li>Masaje de piernas y pies terapéutico</li>
+                                <li>Vinoterapia y técnicas con aceites esenciales</li>
+                            </ul>
+                        </div>
+                        <div class="curso-modal-features">
+                            <h4>Incluye:</h4>
+                            <ul>
+                                <li>Kit profesional con aceites y cremas</li>
+                                <li>Cama de masaje para prácticas (uso durante el curso)</li>
+                                <li>Material didáctico completo y acceso a videos</li>
+                                <li>Certificado avalado por profesionales</li>
+                                <li>Sesiones prácticas con modelos reales</li>
+                            </ul>
+                        </div>
+                        <div class="alert alert-primary mt-3">
+                            <i class="fas fa-info-circle me-2"></i>Curso certificado con validez profesional. Incluye seguimiento post-curso.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cerrar</button>
+                <a href="#contacto" class="btn">Inscribirse al Curso</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="curso3Modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-curso">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fs-4">Técnicas de Uñas</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="curso-modal-content">
+                    <div class="curso-modal-img">
+                        <div>
+                            <div class="curso-icon" style="font-size: 48px; margin-bottom: 15px;">💅</div>
+                            <h3>Técnicas de Uñas</h3>
+                            <p>22-24 Febrero, 2025</p>
+                        </div>
+                    </div>
+                    <div class="curso-modal-details">
+                        <h2 class="curso-modal-title">Curso de Técnicas de Uñas</h2>
+                        <div class="curso-modal-instructor">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><circle cx='30' cy='30' r='28' fill='%23d4a574'/><circle cx='30' cy='25' r='12' fill='%23fff'/><path d='M20 35 Q30 40 40 35' stroke='%23fff' stroke-width='3' fill='none'/></svg>" alt="Instructor">
+                            <div>
+                                <div class="curso-instructor-name">Ana Martínez</div>
+                                <div class="curso-instructor-title">Experta en uñas con más de 8 años de experiencia</div>
+                            </div>
+                        </div>
+                        <div class="curso-modal-date">
+                            <i class="fas fa-calendar me-2"></i>22 al 24 de Febrero, 2025 | 9:00 AM - 6:00 PM
+                        </div>
+                        <div class="curso-modal-price">$150.00 CUC</div>
+                        <p class="curso-modal-description">
+                            Un curso intensivo de 3 días donde dominarás todas las técnicas de manicura y pedicura profesional, incluyendo uñas acrílicas, gel, semipermanentes y decoración artística. Ideal para iniciarte en el mundo de las uñas o para perfeccionar tus habilidades existentes con los mejores productos del mercado.
+                        </p>
+                        <div class="curso-modal-features">
+                            <h4>Temario del curso:</h4>
+                            <ul>
+                                <li>Anatomía de la uña y cuidados preventivos</li>
+                                <li>Manicura y pedicura clásica profesional</li>
+                                <li>Sistemas de gel: estructuras y acabados</li>
+                                <li>Técnicas acrílicas: extensiones y refuerzos</li>
+                                <li>Uñas semipermanentes: aplicación y mantenimiento</li>
+                                <li>Decoración artística: pintura, stickers y efectos especiales</li>
+                                <li>Solución de problemas comunes y reparaciones</li>
+                            </ul>
+                        </div>
+                        <div class="curso-modal-features">
+                            <h4>Incluye:</h4>
+                            <ul>
+                                <li>Kit profesional completo (valorado en $80 CUC)</li>
+                                <li>Cabina de trabajo individual con todo el material</li>
+                                <li>Manual detallado con técnicas y procedimientos</li>
+                                <li>Certificado de finalización avalado</li>
+                                <li>Práctica con clientes reales en nuestro salón</li>
+                            </ul>
+                        </div>
+                        <div class="alert alert-primary mt-3">
+                            <i class="fas fa-info-circle me-2"></i>¡Inscríbete ahora! Solo quedan 2 plazas disponibles para este curso intensivo.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cerrar</button>
+                <a href="#contacto" class="btn">Inscribirse al Curso</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Galería de Imágenes - versión original con carrusel -->
+<section id="galeria" class="gallery-section py-5 mt-5">
+    <div class="container position-relative">
+        <div class="carousel-controls">
+            <button class="btn-carousel carousel-prev" aria-label="Anterior">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="btn-carousel carousel-next" aria-label="Siguiente">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="row flex-nowrap overflow-auto scroll-parent">
+            @foreach(var img in new[] { "tratamiento1.jpg", "tratamiento2.jpg", "tratamiento3.jpg", "tratamiento4.jpg", "tratamiento5.jpg", "tratamiento6.jpg" })
+            {
+                <div class="col-10 col-md-4 gallery-item p-3 scroll-animation">
+                    <img src="/images/@img"
+                         class="img-fluid rounded-3 shadow clickable-img"
+                         alt="@img.Replace(".jpg", "")" />
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<!-- Sección de Contacto - con letra de molde -->
+<section id="contacto" class="contact-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contáctanos</h2>
+            <p>Estamos aquí para atenderte y resolver todas tus dudas</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Información de Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> <span class="contact-label">Dirección:</span> Calle Bayamo #216 entre Coronel Legon y Silvestre Alonso</p>
+                <p><i class="fas fa-city"></i> <span class="contact-label">Municipio:</span> Sancti Spíritus</p>
+                <p><i class="fas fa-flag"></i> <span class="contact-label">Provincia:</span> Sancti Spíritus, Cuba</p>
+                <p><i class="fas fa-phone"></i> <span class="contact-label">Teléfono:</span> +53 41 325678</p>
+                <p><i class="fas fa-envelope"></i> <span class="contact-label">Email:</span> info@esteticaestela.cu</p>
+                <p><i class="fas fa-clock"></i> <span class="contact-label">Horario:</span> Lunes a Sábado 9:00 - 19:00</p>
+                <h3 class="mt-4">Síguenos</h3>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/alex.d98?igsh=MWVqdWIwNGg0Yjd5Ng==" class="social-link instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                         <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/share/1DA2EH9MfG/" class="social-link facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://wa.me/qr/I2U4L72EF4OWN1" class="social-link whatsapp" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <!--<a href="#" class="social-link tiktok" aria-label="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>-->
+                </div>
+                <div class="map mt-4">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3640.54355468144!2d-79.4345883245128!3d21.92963111502113!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f27c80e6d0ce8d%3A0x8c0c8f07f95d0c34!2sCalle%20Bayamo%2C%20Sancti%20Sp%C3%ADritus%2C%20Cuba!5e0!3m2!1ses!2sus!4v1630000000000!5m2!1ses!2sus" 
+                            width="100%" 
+                            height="250" 
+                            style="border:0; border-radius: 12px;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row d-flex flex-wrap">
+                        <div class="form-group col-md-6 pe-md-2">
+                            <label for="name" class="required">Nombre completo</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="form-group col-md-6 ps-md-2">
+                            <label for="email" class="required">Correo electrónico</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                    </div>
+                    <div class="form-row d-flex flex-wrap">
+                        <div class="form-group col-md-6 pe-md-2">
+                            <label for="phone">Teléfono</label>
+                            <input type="tel" class="form-control" id="phone" name="phone">
+                        </div>
+                        <div class="form-group col-md-6 ps-md-2">
+                            <label for="service" class="required">Servicio de interés</label>
+                            <select class="form-control" id="service" name="service" required>
+                                <option value="">Selecciona un servicio</option>
+                                <option value="facial">Tratamientos Faciales</option>
+                                <option value="unas">Uñas</option>
+                                <option value="depilacion">Depilación</option>
+                                <option value="masajes">Massajes</option>
+                                <option value="corporal">Tratamientos Corporales</option>
+                                <option value="maquillaje">Maquillaje</option>
+                                <option value="curso">Cursos y Master Class</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="date" class="required">Fecha deseada</label>
+                        <input type="date" class="form-control" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="required">Mensaje</label>
+                        <textarea class="form-control" id="message" name="message" required></textarea>
+                    </div>
+                    <button type="button" id="BttnSolicitud" class="btn w-100">Enviar Solicitud</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="imagenModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0 text-center">
+                <img src="" id="imagenAmpliada" class="img-fluid rounded-3" alt="Imagen ampliada" />
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal de Reserva de Cita -->
+<div class="modal fade" id="reservaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h2 class="modal-title fs-4" id="reservaModalLabel">Reserva tu cita</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="bookingForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="bookingName" class="form-label required">Nombre completo</label>
+                            <input type="text" class="form-control" id="bookingName" name="name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="bookingEmail" class="form-label required">Correo electrónico</label>
+                            <input type="email" class="form-control" id="bookingEmail" name="email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="bookingPhone" class="form-label required">Teléfono</label>
+                            <input type="tel" class="form-control" id="bookingPhone" name="phone" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="bookingDate" class="form-label required">Fecha deseada</label>
+                            <input type="date" class="form-control" id="bookingDate" name="date" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="bookingTime" class="form-label required">Hora preferida</label>
+                            <select class="form-select" id="bookingTime" name="time" required>
+                                <option value="">Selecciona una hora</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:00">18:00</option>
+                                <option value="19:00">19:00</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="bookingService" class="form-label required">Servicio de interés</label>
+                            <select class="form-select" id="bookingService" name="service" required>
+                                <option value="">Selecciona un servicio</option>
+                                <option value="facial">Tratamientos Faciales</option>
+                                <option value="unas">Uñas</option>
+                                <option value="depilacion">Depilación</option>
+                                <option value="masajes">Massajes</option>
+                                <option value="corporal">Tratamientos Corporales</option>
+                                <option value="maquillaje">Maquillaje</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="bookingNotes" class="form-label">Comentarios adicionales</label>
+                            <textarea class="form-control" id="bookingNotes" name="notes" rows="3"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="bookingPrivacy" name="privacy" required>
+                                <label class="form-check-label" for="bookingPrivacy">
+                                    Acepto la <a href="#" class="text-decoration-underline">política de privacidad</a> y autorizo el tratamiento de mis datos
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" id="BtnSolicitudModal" form="bookingForm" class="btn">Reservar Cita</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="libro1Modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-libro">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fs-4">Guía de Cuidado Facial</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="libro-modal-content">
+                    <div class="libro-modal-img">
+                        <img src="image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='500' viewBox='0 0 400 500'><rect width='100%' height='100%' fill='%23fff'/><rect x='20' y='20' width='360' height='460' rx='10' fill='%23d4a574'/><text x='200' y='150' text-anchor='middle' font-family='Arial' font-size='24' fill='%23fff'>GUÍA DE</text><text x='200' y='190' text-anchor='middle' font-family='Arial' font-size='24' fill='%23fff'>CUIDADO FACIAL</text><text x='200' y='230' text-anchor='middle' font-family='Arial' font-size='18' fill='%23fff'>Edición Premium</text><circle cx='200' cy='350' r='60' fill='%23fff' opacity='0.2'/><text x='200' y='400' text-anchor='middle' font-family='Arial' font-size='16' fill='%23fff'>Estética Estela</text></svg>" alt="Portada del libro">
+                    </div>
+                    <div class="libro-modal-details">
+                        <h2 class="libro-modal-title">Guía de Cuidado Facial</h2>
+                        <div class="libro-modal-price">$25.00 CUC</div>
+                        <p class="libro-modal-description">
+                            Esta guía completa te enseña rutinas diarias personalizadas para cada tipo de piel (seca, mixta, grasa y sensible). 
+                            Incluye técnicas profesionales explicadas paso a paso, con ilustraciones detalladas y consejos para elegir los productos adecuados.
+                        </p>
+                        <div class="libro-features">
+                            <h4>Características:</h4>
+                            <ul>
+                                <li>120 páginas a color con imágenes detalladas</li>
+                                <li>Rutinas matutinas y nocturnas personalizadas</li>
+                                <li>Técnicas de limpieza y aplicación de productos</li>
+                                <li>Guía de ingredientes y sus beneficios para la piel</li>
+                                <li>Consejos para problemas específicos: acné, arrugas, manchas</li>
+                            </ul>
+                        </div>
+                        <div class="alert alert-primary mt-3">
+                            <i class="fas fa-store me-2"></i>Disponible para compra en nuestra estética. Comunícate con nosotros para adquirir tu copia.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cerrar</button>
+                <a href="#contacto" class="btn">Contactar para Compra</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="libro2Modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-libro">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fs-4">Libro de Técnicas de Masaje</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="libro-modal-content">
+                    <div class="libro-modal-img">
+                        <img src="image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='500' viewBox='0 0 400 500'><rect width='100%' height='100%' fill='%23fff'/><rect x='20' y='20' width='360' height='460' rx='10' fill='%232c2c2c'/><text x='200' y='150' text-anchor='middle' font-family='Arial' font-size='24' fill='%23fff'>LIBRO DE</text><text x='200' y='190' text-anchor='middle' font-family='Arial' font-size='24' fill='%23fff'>TÉCNICAS DE</text><text x='200' y='230' text-anchor='middle' font-family='Arial' font-size='24' fill='%23d4a574'>MASAJE</text><text x='200' y='270' text-anchor='middle' font-family='Arial' font-size='18' fill='%23fff'>Nivel Avanzado</text><path d='M100 350 Q200 320 300 350 T380 420' stroke='%23d4a574' stroke-width='4' fill='none'/><text x='200' y='450' text-anchor='middle' font-family='Arial' font-size='16' fill='%23fff'>Estética Estela</text></svg>" alt="Portada del libro">
+                    </div>
+                    <div class="libro-modal-details">
+                        <h2 class="libro-modal-title">Libro de Técnicas de Masaje</h2>
+                        <div class="libro-modal-price">$35.00 CUC</div>
+                        <p class="libro-modal-description">
+                            Un manual completo que te guiará en el dominio de técnicas profesionales de masaje relajante, descontracturante y terapéutico. 
+                            Con ilustraciones detalladas que muestran la posición correcta de las manos y secuencia de movimientos para obtener los mejores resultados.
+                        </p>
+                        <div class="libro-features">
+                            <h4>Características:</h4>
+                            <ul>
+                                <li>150 páginas a color con fotografías paso a paso</li>
+                                <li>Técnicas para masaje facial, corporal y de espalda</li>
+                                <li>Protocolos para aliviar tensiones y mejorar la circulación</li>
+                                <li>Zonas de presión y sus beneficios para la salud</li>
+                                <li>Consejos para crear un ambiente adecuado y selección de aceites</li>
+                            </ul>
+                        </div>
+                        <div class="alert alert-primary mt-3">
+                            <i class="fas fa-store me-2"></i>Disponible para compra en nuestra estética. Comunícate con nosotros para adquirir tu copia.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cerrar</button>
+                <a href="#contacto" class="btn">Contactar para Compra</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="libro3Modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-libro">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fs-4">Catálogo de Tratamientos Corporales</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="libro-modal-content">
+                    <div class="libro-modal-img">
+                        <img src="image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='500' viewBox='0 0 400 500'><rect width='100%' height='100%' fill='%23fff'/><rect x='20' y='20' width='360' height='460' rx='10' fill='%23d4a574'/><text x='200' y='150' text-anchor='middle' font-family='Arial' font-size='22' fill='%23fff'>CATÁLOGO DE</text><text x='200' y='190' text-anchor='middle' font-family='Arial' font-size='22' fill='%23fff'>TRATAMIENTOS</text><text x='200' y='230' text-anchor='middle' font-family='Arial' font-size='22' fill='%23fff'>CORPORALES</text><text x='200' y='270' text-anchor='middle' font-family='Arial' font-size='18' fill='%23fff'>Temporada 2025</text><text x='200' y='450' text-anchor='middle' font-family='Arial' font-size='16' fill='%23fff'>Estética Estela</text></svg>" alt="Portada del libro">
+                    </div>
+                    <div class="libro-modal-details">
+                        <h2 class="libro-modal-title">Catálogo de Tratamientos Corporales</h2>
+                        <div class="libro-modal-price">$40.00 CUC</div>
+                        <p class="libro-modal-description">
+                            Un catálogo completo que presenta todos nuestros tratamientos corporales especializados con descripciones detalladas sobre técnicas, productos utilizados y beneficios. 
+                            Incluye testimonios de clientes y resultados visibles de cada tratamiento.
+                        </p>
+                        <div class="libro-features">
+                            <h4>Características:</h4>
+                            <ul>
+                                <li>80 páginas a color con fotografías profesionales</li>
+                                <li>Descripción detallada de cada tratamiento corporal</li>
+                                <li>Protocolos completos utilizados en nuestra estética</li>
+                                <li>Beneficios y resultados esperados de cada tratamiento</li>
+                                <li>Testimonios y resultados visuales de clientes</li>
+                                <li>Guía de precios y paquetes especiales</li>
+                            </ul>
+                        </div>
+                        <div class="alert alert-primary mt-3">
+                            <i class="fas fa-store me-2"></i>Disponible exclusivamente en Estética Estela. Edición limitada.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cerrar</button>
+                <a href="#contacto" class="btn">Contactar para Compra</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+$(function() {
+    // Carga el partial via AJAX y luego levanta el acordeón
+    $.get('@Url.Action("CargarQuienesSomos", "Home")', function(data) {
+        $('#contenedor-quienes-somos').html(data);
+    });
+    // Delegación: toggle de acordeón al hacer click
+    $('#contenedor-quienes-somos').on('click', '.custom-accordion .accordion-header', function() {
+        var item = $(this).closest('.accordion-item');
+        var content = item.find('.accordion-content');
+        var isActive = item.hasClass('active');
+        $('.custom-accordion .accordion-item').removeClass('active');
+        $('.custom-accordion .accordion-content').css('max-height', '0');
+        if (!isActive) {
+            item.addClass('active');
+            content.css('max-height', content[0].scrollHeight + 'px');
+        }
+    });
+    // Galería de imágenes ampliable - versión original
+    $('.clickable-img').on('click', function() {
+        const imgUrl = $(this).attr('src');
+        $('#imagenAmpliada').attr('src', imgUrl);
+        $('#imagenModal').modal('show');
+    });
+    // Carrusel de galería
+    $('.carousel-prev').click(function() {
+        $('.scroll-parent').animate({
+            scrollLeft: '-=300'
+        }, 500);
+    });
+    $('.carousel-next').click(function() {
+        $('.scroll-parent').animate({
+            scrollLeft: '+=300'
+        }, 500);
+    });
+    // Navegación del calendario
+    $('.prev-month').on('click', function() {
+        alert('Mes anterior');
+    });
+    $('.next-month').on('click', function() {
+        alert('Mes siguiente');
+    });
+    // Selección de día en el calendario
+    $('.calendar-day').not('.past').on('click', function() {
+        $('.calendar-day').removeClass('active');
+        $(this).addClass('active');
+    });
+    // Animación al hacer scroll
+    function checkScrollAnimation() {
+        $('.scroll-animation').each(function() {
+            const elementPosition = $(this).offset().top;
+            const scrollPosition = $(window).scrollTop() + $(window).height() - 100;
+            if (scrollPosition > elementPosition) {
+                $(this).addClass('visible');
+            }
+        });
+    }
+    $(window).on('scroll', checkScrollAnimation);
+    $(window).on('load', checkScrollAnimation);
+    // Formulario de contacto
+    $('#contactForm').on('submit', function(e) {
+        e.preventDefault();
+        // Validación adicional
+        const phone = $('#phone').val();
+        if (phone && !/^[\d\s\-\+\(\)]{7,}$/.test(phone)) {
+            alert('Por favor ingresa un número de teléfono válido');
+            return;
+        }
+        // Simular envío
+        const submitBtn = $(this).find('button[type="submit"]');
+        submitBtn.prop('disabled', true).html(
+            '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Enviando...'
+        );
+        setTimeout(() => {
+            alert('¡Gracias por tu mensaje! Nos pondremos en contacto contigo en breve.');
+            $('#contactForm')[0].reset();
+            submitBtn.prop('disabled', false).html('Enviar Solicitud');
+        }, 1500);
+    });
+    // Formulario de reserva en modal
+    $('#bookingForm').on('submit', function(e) {
+        e.preventDefault();
+        // Validación adicional
+        const phone = $('#bookingPhone').val();
+        if (phone && !/^[\d\s\-\+\(\)]{7,}$/.test(phone)) {
+            alert('Por favor ingresa un número de teléfono válido');
+            return;
+        }
+        // Simular envío
+        const submitBtn = $(this).find('button[type="submit"]');
+        submitBtn.prop('disabled', true).html(
+            '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Reservando...'
+        );
+        setTimeout(() => {
+            alert('¡Reserva confirmada! Te enviaremos un correo electrónico con los detalles de tu cita.');
+            $('#reservaModal').modal('hide');
+            $('#bookingForm')[0].reset();
+            submitBtn.prop('disabled', false).html('Reservar Cita');
+        }, 1500);
+    });
+    // Abrir modal de reserva cuando se hace clic en el botón
+    $('#openReservaModal').on('click', function(e) {
+        e.preventDefault();
+        $('#reservaModal').modal('show');
+        // Establecer fecha mínima (hoy) al abrir el modal
+        const today = new Date().toISOString().split('T')[0];
+        $('#bookingDate').attr('min', today);
+    });
+    // Fecha mínima para el formulario de contacto
+    const today = new Date().toISOString().split('T')[0];
+    $('input[type="date"]').attr('min', today);
+    // Efecto de scroll suave para los enlaces de navegación
+    $('a[href*="#"]').not('#openReservaModal').on('click', function(e) {
+        const targetId = $(this).attr('href');
+        if(targetId !== "#" && !$(targetId).hasClass('modal')) {
+            const target = $(targetId);
+            if (target.length) {
+                e.preventDefault();
+                $('html, body').stop().animate({
+                    scrollTop: target.offset().top - 80
+                }, 800);
+                // Cerrar menú móvil si está abierto
+                const navbarCollapse = $('.navbar-collapse');
+                if (navbarCollapse.hasClass('show')) {
+                    navbarCollapse.collapse('hide');
+                }
+            }
+        }
+    });
+    // Cerrar loader al cargar la página
+    $(window).on('load', function() {
+        $('.fullscreen-loader').fadeOut('slow', function() {
+            $(this).remove();
+        });
+    });
+});
+// Cerrar modal de libros sin desplazar la página
+$(document).on('click', '#BtnCloseLibro', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    // Obtener el modal padre del botón
+    var modal = $(this).closest('.modal');
+    // Cerrar el modal manualmente
+    if (modal.length) {
+        var modalInstance = bootstrap.Modal.getInstance(modal[0]);
+        if (modalInstance) {
+            modalInstance.hide();
+        } else {
+            // Si no hay instancia de Bootstrap, usar método alternativo
+            modal.modal('hide');
+        }
+    }
+    // Prevenir cualquier comportamiento de desplazamiento
+    $('html, body').scrollTop($(window).scrollTop());
+    // Prevenir comportamiento predeterminado del botón
+    return false;
+});
+// También manejar el cierre con la tecla ESC o haciendo clic fuera del modal
+$('.modal-libro').on('hide.bs.modal', function() {
+    // Mantener la posición de scroll actual
+    var currentScroll = $(window).scrollTop();
+    setTimeout(function() {
+        $('html, body').scrollTop(currentScroll);
+    }, 50);
+});
+</script>
+@section Scripts {
+    <script src="js/index-effects.js"></script>
+    <script src="js/video-player.js"></script>
+}

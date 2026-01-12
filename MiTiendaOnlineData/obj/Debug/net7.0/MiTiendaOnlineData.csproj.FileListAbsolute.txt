@@ -1,0 +1,17 @@
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\bin\Debug\net7.0\MiTiendaOnlineData.deps.json
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\bin\Debug\net7.0\MiTiendaOnlineData.runtimeconfig.json
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\bin\Debug\net7.0\MiTiendaOnlineData.dll
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\bin\Debug\net7.0\MiTiendaOnlineData.pdb
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\bin\Debug\net7.0\MiTiendaOnlineEntities.dll
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\bin\Debug\net7.0\MiTiendaOnlineEntities.pdb
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\obj\Debug\net7.0\MiTiendaOnlineData.csproj.AssemblyReference.cache
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\obj\Debug\net7.0\MiTiendaOnlineData.GeneratedMSBuildEditorConfig.editorconfig
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\obj\Debug\net7.0\MiTiendaOnlineData.AssemblyInfoInputs.cache
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\obj\Debug\net7.0\MiTiendaOnlineData.AssemblyInfo.cs
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\obj\Debug\net7.0\MiTiendaOnlineData.csproj.CoreCompileInputs.cache
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\obj\Debug\net7.0\MiTienda.29E78755.Up2Date
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\obj\Debug\net7.0\MiTiendaOnlineData.dll
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\obj\Debug\net7.0\refint\MiTiendaOnlineData.dll
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\obj\Debug\net7.0\MiTiendaOnlineData.pdb
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\obj\Debug\net7.0\MiTiendaOnlineData.genruntimeconfig.cache
+E:\Alex\Universidad\Proyecto_Tienda\MiTiendaOnlineData\obj\Debug\net7.0\ref\MiTiendaOnlineData.dll

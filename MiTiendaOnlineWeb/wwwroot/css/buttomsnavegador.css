@@ -1,0 +1,57 @@
+ /* Estilos adicionales */
+ .btn-carousel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(245, 245, 220, 0.9);
+    border: 2px solid #333;
+    color: #333;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-carousel:hover {
+    background-color: #333;
+    color: rgba(245, 245, 220, 0.9);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-prev {
+    left: -20px;
+}
+
+.carousel-next {
+    right: -20px;
+}
+
+@media (max-width: 768px) {
+    .btn-carousel {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+    .carousel-prev {
+        left: -10px;
+    }
+    .carousel-next {
+        right: -10px;
+    }
+}
+
+.gallery-item {
+    background-color: rgba(245, 245, 220, 0.95);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
